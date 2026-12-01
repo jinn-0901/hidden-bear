@@ -13,8 +13,8 @@ firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
 </script>
 <script>
-window.__authPassed=false;
-(async()=>{const tok=sessionStorage.getItem('hiddenbear_token');if(!tok)return;try{const res=await fetch('https://hidden-bear-server.onrender.com/api/verify',{headers:{Authorization:'Bearer '+tok}});if(res.ok){window.__authPassed=true;window.dispatchEvent(new Event('bear-auth'))}else sessionStorage.removeItem('hiddenbear_token')}catch(e){console.warn('auth check unavailable',e)}})();
+window.__authPassed=!!sessionStorage.getItem('hiddenbear_token');
+window.addEventListener('error',e=>{console.error('HiddenBear JS:',e.message,e.filename,e.lineno);});
 </script>
 <script type="text/babel">
 const{useState,useEffect}=React;
