@@ -1,12 +1,12 @@
 
 const{useState,useEffect}=React;
+const auth=window.auth;
+const db=window.db;
+function App(){
 const[gate,setGate]=useState('checking'),[gatePass,setGatePass]=useState(''),[gateError,setGateError]=useState(''),[gateBusy,setGateBusy]=useState(false);
 const GATE_API='https://hidden-bear-server.onrender.com';
 useEffect(()=>{const token=localStorage.getItem('hiddenBearGateToken');if(!token){setGate('locked');return}fetch(GATE_API+'/api/verify',{headers:{Authorization:'Bearer '+token}}).then(r=>{if(r.ok)setGate('open');else{localStorage.removeItem('hiddenBearGateToken');setGate('locked')}}).catch(()=>setGate('locked'))},[]);
 async function unlock(){setGateError('');if(!gatePass.trim()){setGateError('비밀번호를 입력해줘.');return}setGateBusy(true);try{const r=await fetch(GATE_API+'/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:gatePass})});const d=await r.json();if(!r.ok)throw new Error(d.error||'비밀번호가 틀렸어.');localStorage.setItem('hiddenBearGateToken',d.token);setGate('open')}catch(e){setGateError(e.message==='Failed to fetch'?'서버 연결에 실패했어. 잠시 후 다시 시도해줘.':e.message)}finally{setGateBusy(false)}}
-const auth=window.auth;
-const db=window.db;
-function App(){
 const[screen,S]=useState('home'),[bear,B]=useState(-1),[open,O]=useState([]),[tries,T]=useState(0),[time,Q]=useState(45),[level,L]=useState(1),[msg,M]=useState('숲속을 살펴봐! 가까워질수록 따뜻해 🐾'),[modal,D]=useState(''),[best,SB]=useState(+(localStorage.getItem('bearBest')||0)),[user,U]=useState(null),[profile,P]=useState(null),[authMode,AM]=useState('login'),[username,E]=useState(''),[password,PS]=useState(''),[nickname,N]=useState(''),[authError,AE]=useState(''),[rankRows,RR]=useState([]),[rankError,RE]=useState(''),[scoreSaved,SS]=useState(false),[authBusy,AB]=useState(false),[pendingWin,PW]=useState(false);
 const foliage=['🌿','🌳','🌲','🍃','🌱','🍀','🌳','🌲'];
 useEffect(()=>auth.onAuthStateChanged(async u=>{U(u);if(u){try{const p=await db.collection('profiles').doc(u.uid).get();P(p.exists?p.data():null)}catch(e){P(null)}}else P(null)},[]));
