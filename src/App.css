@@ -77,3 +77,9 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .home.photo-home::before { opacity:0; }
 .home.photo-home::after { opacity:1; }
 .home > * { position:relative; z-index:1; }
+
+
+/* Photo hunt: observation-focused feedback, no combo UI */
+.photo-msg{background:#fff0d2;border:1px solid #e7c58e;border-radius:13px;padding:10px 13px;margin:0 0 12px;text-align:center;color:#805632;font-weight:900;min-height:42px;display:grid;place-items:center}
+.photo-mode .photo-progress{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;background:#f4e2c4;color:#805632;border-radius:13px;padding:10px;margin:0 0 12px;font-size:14px}
+.photo-mode .photo-progress b{color:#744a2c}
