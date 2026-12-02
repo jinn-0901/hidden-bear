@@ -9,3 +9,7 @@
 /* Randomly positioned transparent bear overlay */
 .photo-stage>.bear-overlay{position:absolute;z-index:1;height:auto;max-width:none;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 5px #14281988);mix-blend-mode:multiply}
 .photo-grid{z-index:2}
+
+/* Keep the forest visible beneath the searchable tile grid */
+.photo-cell{background:rgba(58,105,58,.16);box-shadow:inset 0 -3px 5px #315d3a22;opacity:1}
+.photo-cell.open{background:transparent;box-shadow:none}
