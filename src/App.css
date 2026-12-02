@@ -17,6 +17,8 @@
 
 /* Home screen changes with the selected game mode */
 .photo-mode .photo-home .scene{background:linear-gradient(145deg,#f8dfaa,#d9a66c 58%,#9b6945);border:3px solid #e8c18a;border-radius:22px;overflow:hidden;box-shadow:inset 0 -12px 25px #74482d22}
+.photo-mode .photo-home{background:linear-gradient(155deg,#fff0c8 0%,#f4d18d 48%,#e7b96f 100%);border-color:#dba85c;box-shadow:0 12px 0 #80532655,0 24px 50px #5a351e44}
+.photo-mode .photo-home .bear{animation:none}
 .photo-mode .photo-home .sun{background:#ffe29a;box-shadow:0 0 0 13px #fff0c044}
 .photo-mode .photo-home .tree{filter:sepia(.45) saturate(.85) drop-shadow(0 5px 3px #65412630)}
 .photo-mode .photo-home .bear{filter:drop-shadow(0 5px 3px #70462655)}
@@ -27,6 +29,4 @@
 .photo-mode .photo-home .how div{background:#f2dfc0;color:#8b6543}
 .photo-mode .photo-home .how b{color:#80502d}
 .photo-mode .photo-home .small{color:#9b7958}
-.photo-stamp{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;background:#fff4d9dd;color:#87552f;border:1px solid #fff9e8;border-radius:30px;padding:6px 13px;font-size:11px;font-weight:900;letter-spacing:2px;box-shadow:0 3px 8px #714a2d22}
-.photo-mode .photo-home .scene .bear{z-index:1}
-@media(max-width:500px){.photo-stamp{top:8px;font-size:9px;padding:5px 10px}}
+
