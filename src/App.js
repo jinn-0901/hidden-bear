@@ -49,12 +49,14 @@ const ImageSpecialBoard=React.memo(function ImageSpecialBoard({mode,level,photoU
     if(mode==='shadow')setSpots([{x:22+Math.random()*56,y:55+Math.random()*27,size:Math.max(22,29-(level-1)*.45),rotation:-8+Math.random()*16,imageIndex:Math.floor(Math.random()*bearOverlayUrls.length),correct:true}]);
     else{const count=fakeCount;const baseIndex=Math.floor(Math.random()*bearOverlayUrls.length);let oddIndex=(baseIndex+1+Math.floor(Math.random()*(bearOverlayUrls.length-1)))%bearOverlayUrls.length;const target=Math.floor(Math.random()*count);setSpots(Array.from({length:count},(_,i)=>({rotation:-5+Math.random()*10,imageIndex:i===target?oddIndex:baseIndex,correct:i===target})))}
   },[mode,level,round,bearOverlayUrls.length,fakeCount]);
-  function tap(e){
-    let hit;
-    if(mode==='fake'){const card=e.target.closest('.fake-bear-target');if(!card)return;hit=spots[Number(card.dataset.spotIndex)];}
-    else{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;hit=spots.find(b=>Math.hypot((x-b.x)*.72,y-b.y)<Math.max(10,b.size*.85));}
+  function choose(hit){
     if(hit?.correct){const next=round+1;setRound(next);setMessage(next>=total?'모든 라운드 성공!':'찾았다! 다음 숲도 살펴봐~');if(next>=total)onWin(next)}
     else{const nextMistakes=mistakes+1;setMistakes(nextMistakes);setMessage(mode==='shadow'?'그건 곰 그림자가 아니야. 다시 찾아봐~':'다른 곰을 살펴봐! 색이 다른 한 마리가 가짜야~');if(mode==='fake'&&nextMistakes>=3)onLose?.()}
+  }
+  function tap(e){
+    if(mode==='fake')return;
+    const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+    choose(spots.find(b=>Math.hypot((x-b.x)*.72,y-b.y)<Math.max(10,b.size*.85)));
   }
   return <section className={'special-board image-special special-'+mode}>
     <div className="special-heading"><b>{mode==='shadow'?'곰의 그림자 찾기':'가짜 곰 찾기'}</b><span>ROUND {Math.min(round+1,total)} / {total}</span></div>
@@ -88,7 +90,7 @@ const stableTap=React.useCallback(i=>tapRef.current&&tapRef.current(i),[]);
 const stablePhotoTap=React.useCallback(i=>photoTapRef.current&&photoTapRef.current(i),[]);
 const gridSize=Math.min(12,8+Math.floor((level-1)/2));
 useEffect(()=>{let active=true;const unsubscribe=auth.onAuthStateChanged(async u=>{if(!active)return;U(u);if(u){try{const p=await db.collection('profiles').doc(u.uid).get();if(active)P(p.exists?p.data():null)}catch(e){if(active)P(null)}}else P(null)});return()=>{active=false;unsubscribe()}},[]);
-function start(l=1,mode=gameMode){const size=Math.min(12,8+Math.floor((l-1)/2));B(Math.floor(Math.random()*size*size));if(mode==='photo'){const spots=[];for(let n=0;n<3;n++){let p;let tries=0;do{p={x:12+Math.random()*76,y:16+Math.random()*68,size:Math.max(6.5,11+Math.random()*2-(l-1)*.35),rotation:-10+Math.random()*20,opacity:Math.max(.5,.88-(l-1)*.055),found:false};tries++}while(tries<30&&spots.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<23));spots.push(p)}SPB(spots)}else SPB([]);O([]);SPO([]);T(0);setPhotoChances(3);CB(0);BC(0);L(l);Q(mode==='photo'?60:mode==='fake'?Math.max(15,45-(l-1)*3):['moving','shadow','quick'].includes(mode)?45:Math.max(18,35-(l-1)*2));M(mode==='photo'?'사진을 천천히 살펴봐~ 내 한 번 숨어볼게~':'곰이 숨어 있어! 타일을 눌러 찾아줘~');D('');SS(false);S('game')}
+function start(l=1,mode=gameMode){const size=Math.min(12,8+Math.floor((l-1)/2));B(Math.floor(Math.random()*size*size));if(mode==='photo'){const spots=[];for(let n=0;n<3;n++){let p;let tries=0;do{p={x:12+Math.random()*76,y:16+Math.random()*68,size:Math.max(6.5,11+Math.random()*2-(l-1)*.35),rotation:-10+Math.random()*20,opacity:Math.max(.5,.88-(l-1)*.055),found:false};tries++}while(tries<30&&spots.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<23));spots.push(p)}SPB(spots)}else SPB([]);O([]);SPO([]);T(0);setPhotoChances(3);CB(0);BC(0);L(l);Q(mode==='photo'?60:mode==='fake'?Math.max(4,10-(l-1)):['moving','shadow','quick'].includes(mode)?45:Math.max(18,35-(l-1)*2));M(mode==='photo'?'사진을 천천히 살펴봐~ 내 한 번 숨어볼게~':'곰이 숨어 있어! 타일을 눌러 찾아줘~');D('');SS(false);S('game')}
 function calcScore(t,attempts,lv,comboCount=bestCombo){const speed=t>=30?150:t>=20?75:0;const precision=Math.max(0,350-Math.max(0,attempts-1)*35);const comboBonus=Math.min(10,Math.max(0,comboCount))*50;const raw=250+t*20+precision+speed+(lv-1)*150+comboBonus;return Math.round(raw*(1+(lv-1)*0.1))}
 useEffect(()=>{if(screen!=='game'||!['photo','shadow','fake'].includes(gameMode))return;let urls=[];let cancelled=false;SPE('');SPU('');SBOU([]);const token=localStorage.getItem('hiddenBearGateToken'),headers={Authorization:'Bearer '+token};(async()=>{const [forestResponse,listResponse]=await Promise.all([fetch(GATE_API+'/api/bear-photo?level='+level,{headers}),fetch(GATE_API+'/api/bear-overlay-list',{headers})]);if(!forestResponse.ok||!listResponse.ok)throw new Error('숲 또는 곰 이미지를 불러오지 못했어. assets 폴더 구성을 확인해줘.');const names=await listResponse.json();const bearResponses=await Promise.all(names.map(name=>fetch(GATE_API+'/api/bear-overlay/'+encodeURIComponent(name),{headers})));if(bearResponses.some(r=>!r.ok))throw new Error('곰 이미지를 불러오지 못했어.');const blobs=await Promise.all([forestResponse.blob(),...bearResponses.map(r=>r.blob())]);if(cancelled)return;urls=blobs.map(blob=>URL.createObjectURL(blob));SPU(urls[0]);SBOU(urls.slice(1))})().catch(e=>{if(!cancelled)SPE(e.message)});return()=>{cancelled=true;urls.forEach(url=>URL.revokeObjectURL(url))}},[screen,gameMode,level]);
 useEffect(()=>{if(screen!=='game'||modal)return;const id=setInterval(()=>Q(t=>{if(t<=1){D('time');return 0}return t-1}),1000);return()=>clearInterval(id)},[screen,modal]);
