@@ -537,3 +537,5 @@ button.bear-shadow-target img{
 .multi-hide-actions .primary:disabled{opacity:.45;box-shadow:none;cursor:not-allowed;}
 .multi-screen.is-playing>.multi-hide-actions{flex:0 0 auto;}
 .multi-screen.is-playing>.multi-hide-stage{flex:1 1 auto!important;min-height:0!important;aspect-ratio:4/3!important;}
+
+.multi-screen.is-playing>.multi-help.multi-hide-role{display:block!important;flex:0 0 auto;margin:0!important;padding:4px 8px;font-size:13px;text-align:center;}
