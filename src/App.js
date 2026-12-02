@@ -65,13 +65,13 @@ const ImageSpecialBoard=React.memo(function ImageSpecialBoard({mode,level,photoU
     {mode==='shadow'&&!photoUrl?<div className="photo-loading">숲 사진을 불러오는 중…</div>:mode==='fake'&&!bearOverlayUrls.length?<div className="photo-loading">곰 사진을 불러오는 중…</div>:<div className={'photo-stage photo-no-tiles image-special-stage '+(mode==='shadow'?'shadow-hunt-stage':'fake-hunt-stage')} style={mode==='fake'?{gridTemplateColumns:'repeat('+Math.min(fakeCount,4)+',minmax(0,1fr))'}:undefined} onClick={tap}>
       {mode==='shadow'&&<img className="forest-photo" src={photoUrl} alt="숲 배경"/>}
       {spots.map((spot,i)=>{
-        if(mode==='shadow')return bearOverlayUrls[spot.imageIndex]&&<button type="button" key={i} className="bear-shadow-target" aria-label="곰 그림자 선택" onClick={e=>{e.stopPropagation();choose(spot)}} style={{left:spot.x+'%',top:spot.y+'%',width:spot.size+'%',transform:'translate(-50%,-50%) rotate('+spot.rotation+'deg)'}}><img src={bearOverlayUrls[spot.imageIndex]} alt="" draggable="false"/></button>;
+        if(mode==='shadow')return bearOverlayUrls[spot.imageIndex]&&<button type="button" key={i} className="bear-shadow-target" aria-label="곰 그림자 선택" onClick={e=>{e.stopPropagation();choose(spot)}} style={{left:spot.x+'%',top:spot.y+'%',width:spot.size+'%',height:spot.size+'%',transform:'translate(-50%,-50%) rotate('+spot.rotation+'deg)'}}><img src={bearOverlayUrls[spot.imageIndex]} alt="" draggable="false"/></button>;
         return bearOverlayUrls[spot.imageIndex]&&<button type="button" key={i} className="fake-bear-target" data-spot-index={i} onClick={e=>{e.stopPropagation();choose(spot)}} style={{transform:'rotate('+spot.rotation+'deg)'}}><img src={bearOverlayUrls[spot.imageIndex]} alt="" draggable="false"/></button>;
       })}
     </div>}
     <div className="special-feedback">{message||(mode==='shadow'?'검은 곰 그림자 하나를 찾아봐~':'곰 사진들을 비교해서 다른 한 마리를 찾아봐~')}</div>
     <div className="special-progress">{Array.from({length:total},(_,i)=><span key={i} className={i<round?'done':''}>🐾</span>)}</div>
-    <div className="special-mistakes">실수 {mistakes} / {mode==='fake'?3:'제한 없음'}</div>
+    <div className="special-mistakes">실수 {mistakes} / {mode==='shadow'||mode==='fake'?3:'제한 없음'}</div>
   </section>;
 });
 
