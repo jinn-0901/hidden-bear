@@ -510,3 +510,18 @@ button.bear-shadow-target img{
   .multi-screen.is-playing{padding:6px!important;gap:6px!important}
   .multi-screen.is-playing>.multi-timer b{font-size:20px!important}
 }
+
+
+/* Multiplayer hide mode: place and find bears directly on the forest photo */
+.multi-hide-size{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;padding:9px 12px;margin:8px 0;background:#edf4df;border-radius:12px;color:#31583b}
+.multi-hide-size label{font-weight:900;font-size:13px}
+.multi-hide-size label b{font-size:16px}
+.multi-hide-size input{grid-column:1/-1;width:100%;accent-color:#477d55}
+.multi-hide-size small{grid-column:1/-1;color:#71856a;font-size:11px}
+.multi-hide-stage{position:relative;width:100%;aspect-ratio:5/4;min-height:260px;overflow:hidden;cursor:crosshair;touch-action:manipulation;background:#dce9cf}
+.multi-hide-stage .forest-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.multi-hide-stage .multi-hidden-bear{position:absolute;z-index:3;max-width:none;max-height:none;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 3px #152b1888)}
+.multi-hide-stage .multi-hidden-bear.found{filter:drop-shadow(0 0 5px #fff6b5)}
+.multi-screen.is-playing>.multi-hide-size{flex:0 0 auto;margin:0!important}
+.multi-screen.is-playing>.multi-hide-stage{flex:1 1 auto!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important;width:100%!important}
+@media(max-width:600px){.multi-hide-stage{min-height:220px}.multi-hide-size{padding:7px 10px}}
