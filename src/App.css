@@ -251,3 +251,8 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .fake-hunt-stage .fake-bear-target img{width:100%;height:100%;object-fit:contain}
 .fake-hunt-stage .fake-bear-target.is-fake{border:3px solid #ffe36c;background:#fff1b4;box-shadow:0 0 0 3px #fff9a8,0 0 16px #ffe36c}
 .bear-shadow-target{position:absolute;z-index:3;display:block;aspect-ratio:1/1;pointer-events:none;opacity:.32;filter:grayscale(1) brightness(0)}
+
+/* Fake-bear comparison grows from 3 to 16 cards */
+.fake-hunt-stage{aspect-ratio:auto!important;min-height:0!important;grid-auto-rows:auto;grid-template-rows:auto;align-content:start;justify-content:stretch;}
+.fake-hunt-stage .fake-bear-target{aspect-ratio:1/1!important;padding:clamp(2px,1vw,7px)!important;border-radius:clamp(6px,1.5vw,14px)!important;}
+.fake-hunt-stage .fake-bear-target img{object-fit:contain;}
