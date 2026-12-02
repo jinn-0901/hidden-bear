@@ -234,10 +234,12 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .image-special-stage>.bear-overlay.fake-overlay{filter:brightness(1.35) saturate(.45) sepia(.25) drop-shadow(0 0 5px #ffe58a)!important;mix-blend-mode:screen!important}
 
 
-/* Put the original tile-hunt mechanic over a real forest photograph */
-.image-tile-board{position:relative;overflow:hidden;border:4px solid #c9d9b0;border-radius:17px;background:#315c3a;isolation:isolate}
-.image-tile-board>.tile-forest{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.image-tile-board>.board{position:relative;z-index:1;background:rgba(28,64,35,.16);backdrop-filter:blur(0.5px)}
-.image-tile-board .tile{background:rgba(46,91,49,.22)!important;border:1px solid rgba(245,255,224,.3)!important;box-shadow:inset 0 -3px 6px rgba(16,42,22,.14)!important;color:#f6ffe8;text-shadow:0 1px 3px #142d19}
-.image-tile-board .tile.open{background:rgba(255,255,255,.08)!important;border:1px dashed rgba(255,255,255,.35)!important}
-.image-tile-board .tile.found{background:rgba(255,220,112,.72)!important;border:2px solid #fff0a8!important}
+/* Clear visual targets for image-based forest mini-games */
+.image-special-stage{cursor:crosshair;touch-action:manipulation;aspect-ratio:5/4}
+.bear-shadow-target{position:absolute;z-index:3;display:grid;place-items:center;aspect-ratio:1.2/1;border-radius:50%;font-size:clamp(58px,13vw,118px);line-height:1;color:#111;filter:grayscale(1) brightness(0) drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #18251b);opacity:.96;pointer-events:none}
+.fake-bear-target{position:absolute;z-index:3;display:block;aspect-ratio:1/1;pointer-events:none}
+.fake-bear-target img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px #172d19aa)}
+.fake-bear-target.is-fake{padding:3px;border:3px solid #ffe36c;border-radius:18px;background:#182b2dcc;box-shadow:0 0 0 3px #fff9a8,0 0 16px #ffe36c}
+.fake-bear-target.is-fake img{filter:grayscale(1) sepia(.7) saturate(3) hue-rotate(350deg) drop-shadow(0 2px 4px #172d19)}
+.fake-hunt-stage,.shadow-hunt-stage{position:relative;isolation:isolate}
+
