@@ -548,3 +548,6 @@ button.bear-shadow-target img{
 .multi-hide-hud span{font-size:13px;}
 .multi-hide-hud b{font-size:17px;}
 .multi-hide-stage .multi-hidden-bear.found{height:var(--found-bear-size,auto)!important;}
+
+.multi-hide-stage .multi-hidden-bear.finder-hidden{opacity:.28!important;mix-blend-mode:multiply!important;filter:saturate(.72) brightness(.9)!important;}
+.multi-hide-stage .multi-hidden-bear.finder-hidden.found{opacity:1!important;mix-blend-mode:normal!important;filter:drop-shadow(0 0 7px #fff2a0)!important;}
