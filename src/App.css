@@ -225,3 +225,10 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .special-progress span.done{opacity:1;filter:none}
 .special-mistakes{text-align:center;font-size:11px;color:#809176}
 @media(max-width:500px){.special-scene{min-height:250px}.special-options{gap:8px;padding:12px}.special-option{border-radius:13px}.special-heading b{font-size:19px}}
+
+
+/* Image-based forest mini games */
+.image-special-stage{cursor:crosshair;touch-action:manipulation;aspect-ratio:5/4}
+.image-special-stage>.bear-overlay{position:absolute!important;z-index:2!important;pointer-events:none;mix-blend-mode:multiply!important;filter:brightness(.72) saturate(.65) contrast(.92)!important}
+.image-special-stage>.bear-overlay.shadow-overlay{filter:brightness(0) opacity(.62)!important;mix-blend-mode:multiply!important}
+.image-special-stage>.bear-overlay.fake-overlay{filter:brightness(1.35) saturate(.45) sepia(.25) drop-shadow(0 0 5px #ffe58a)!important;mix-blend-mode:screen!important}
