@@ -137,3 +137,8 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .photo-attempts>span{font-size:11px;letter-spacing:0}
 .photo-miss-progress{display:flex;align-items:center;gap:4px}
 @media(max-width:500px){.photo-attempts{gap:5px;padding:5px 7px}.photo-attempts>span{font-size:10px}.photo-miss-progress{gap:2px}}
+
+
+/* Final photo-hunt camouflage override */
+.photo-stage.photo-no-tiles>.bear-overlay{opacity:var(--bear-opacity,.4);filter:brightness(.72) saturate(.55) contrast(.82)!important;mix-blend-mode:multiply!important;}
+.photo-stage.photo-no-tiles>.bear-overlay.bear-found{opacity:1!important;filter:brightness(1.08) drop-shadow(0 0 8px #ffe68a)!important;}
