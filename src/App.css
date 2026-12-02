@@ -330,3 +330,45 @@ button.bear-shadow-target img{display:block;width:100%;height:100%;object-fit:co
 .app.photo-mode .photo-home .how div{background:#f0ecd9!important;color:#637c64!important;}
 .app.photo-mode .photo-home .how b{color:#365b3e!important;}
 .app.photo-mode .photo-home .small{color:#829076!important;}
+
+
+/* Complete green palette override for every photo-mode screen, including gameplay */
+.app.photo-mode{background:radial-gradient(ellipse at top,#b9dba0,#6eaa73 45%,#24543b)!important;}
+.app.photo-mode::before{opacity:1!important;}
+.app.photo-mode::after{opacity:0!important;}
+.app.photo-mode .card,
+.app.photo-mode .modal{
+  background:#fffdf0!important;
+  border-color:#c8dcae!important;
+  box-shadow:0 12px 0 #315d3b44,0 24px 50px #244a2830!important;
+}
+.app.photo-mode .photo-home,
+.app.photo-mode .game-home{
+  background:linear-gradient(145deg,#fffdf0 0%,#f0f6dc 55%,#dcebc9 100%)!important;
+  border-color:#c8dcae!important;
+}
+.app.photo-mode .photo-home::before,
+.app.photo-mode .game-home::before{opacity:1!important;}
+.app.photo-mode .photo-home::after,
+.app.photo-mode .game-home::after{opacity:0!important;}
+.app.photo-mode .photo-home .scene,
+.app.photo-mode .game-home .scene{
+  background:linear-gradient(145deg,#dcefc9,#a8d18e 58%,#6fa76b)!important;
+  border-color:#c8dcae!important;
+}
+.app.photo-mode .photo-note,
+.app.photo-mode .photo-msg,
+.app.photo-mode .photo-progress,
+.app.photo-mode .game-extra,
+.app.photo-mode .photo-attempts,
+.app.photo-mode .photo-hud .stat{
+  background:#eaf2df!important;
+  border-color:#c8dcae!important;
+  color:#496c4a!important;
+}
+.app.photo-mode .photo-progress b,
+.app.photo-mode .photo-attempts,
+.app.photo-mode .photo-hud .stat strong{color:#31583b!important;}
+.app.photo-mode .secondary{background:#dce9c8!important;color:#365b3e!important;}
+.app.photo-mode .photo-stage{border-color:#9fbd91!important;}
+.app.photo-mode .photo-loading{background:#eaf2df!important;color:#496c4a!important;}
