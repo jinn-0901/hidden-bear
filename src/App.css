@@ -100,3 +100,10 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .photo-stage{position:relative;width:100%;aspect-ratio:4/3;height:auto;overflow:hidden}
 .photo-grid{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;padding:0!important;gap:0!important;z-index:3}
 .photo-grid .photo-cell{position:absolute!important;box-sizing:border-box!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;transform:none!important}
+
+/* Photo hunt redesign: no visible tile grid, direct image tapping */
+.photo-stage.photo-no-tiles{position:relative;display:block;width:100%;aspect-ratio:4/3;height:auto;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+.photo-stage.photo-no-tiles>.forest-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo-stage.photo-no-tiles>.bear-overlay{position:absolute!important;z-index:2!important;display:block!important;height:auto!important;max-width:none!important;object-fit:contain;visibility:visible;pointer-events:none;mix-blend-mode:normal!important;filter:contrast(1.25) saturate(1.15) drop-shadow(0 2px 5px #101b0eaa);transition:filter .2s}
+.photo-stage.photo-no-tiles>.bear-overlay.bear-found{opacity:1!important;filter:contrast(1.35) saturate(1.35) drop-shadow(0 0 9px #ffe68a)!important}
+.photo-mode .photo-progress{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
