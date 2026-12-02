@@ -277,3 +277,9 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .game-home .primary{display:block;width:min(100%,420px);margin:0 auto}
 .game-home .topbuttons{justify-content:center;flex-wrap:wrap}
 .game-home .small{margin-top:16px}
+
+
+/* Return fake-bear photo comparison to the original green forest palette */
+.fake-hunt-stage{background:linear-gradient(145deg,#dce9cf,#b8d2ad)!important}
+.fake-hunt-stage .fake-bear-target,
+.fake-hunt-stage .fake-bear-target.is-fake{background:#eaf2df!important;border:2px solid #9fbd91!important;box-shadow:0 4px 10px #29472b22!important}
