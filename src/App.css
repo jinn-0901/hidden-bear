@@ -107,3 +107,27 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .photo-stage.photo-no-tiles>.bear-overlay{position:absolute!important;z-index:2!important;display:block!important;height:auto!important;max-width:none!important;object-fit:contain;visibility:visible;pointer-events:none;mix-blend-mode:normal!important;filter:contrast(1.25) saturate(1.15) drop-shadow(0 2px 5px #101b0eaa);transition:filter .2s}
 .photo-stage.photo-no-tiles>.bear-overlay.bear-found{opacity:1!important;filter:contrast(1.35) saturate(1.35) drop-shadow(0 0 9px #ffe68a)!important}
 .photo-mode .photo-progress{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+
+/* Photo hunt HUD: attempt count on the left, collectible bear markers on the right */
+.photo-head{align-items:center;gap:12px}
+.photo-hud{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.photo-attempts{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;padding:6px 11px;border-radius:13px;background:#f4e2c4;color:#94633d;box-shadow:inset 0 1px 0 #fff8}
+.photo-attempts span{font-size:10px;font-weight:900;letter-spacing:.08em}
+.photo-attempts strong{font-size:19px;line-height:1.2;color:#744a2c}
+.photo-hud .stat{min-width:60px;background:#f4e2c4}
+.photo-bear-progress{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:16px;background:#704b32}
+.bear-dot{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #d6b68c;background:#4e392d;color:#b89b7b;opacity:.8;box-shadow:inset 0 2px 5px #24170f55;transition:background .25s,border-color .25s,transform .25s,opacity .25s}
+.bear-dot>span{font-size:19px;filter:grayscale(1);opacity:.42;transform:scale(.88);transition:filter .25s,opacity .25s,transform .25s}
+.bear-dot.filled{background:linear-gradient(145deg,#ffe5a1,#e6a94f);border-color:#fff0bd;opacity:1;box-shadow:0 2px 8px #2c1b1055,inset 0 1px 0 #fff9d8;transform:translateY(-1px)}
+.bear-dot.filled>span{filter:none;opacity:1;transform:scale(1.08)}
+.photo-mode .photo-note{margin-bottom:10px}
+@media(max-width:500px){
+ .photo-hud{gap:6px}
+ .photo-attempts{min-width:48px;padding:5px 8px}
+ .photo-attempts strong{font-size:17px}
+ .photo-hud .stat{min-width:52px;padding:6px 8px}
+ .photo-bear-progress{gap:4px;padding:4px 5px}
+ .bear-dot{width:29px;height:29px}
+ .bear-dot>span{font-size:16px}
+}
