@@ -32,24 +32,64 @@
 
 
 
-/* Interpolate the actual gradients when switching game modes */
-.app{
-  position:relative;
-  isolation:isolate;
-  background:radial-gradient(ellipse at top,#b9dba0 0%,#6eaa73 45%,#24543b 100%);
-  transition:background 1.4s ease-in-out;
+/* Smoothly interpolate gradient colors on mode switch (including iOS Safari) */
+@property --forest-top {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #b9dba0;
 }
-.app.photo-mode{
-  background:radial-gradient(ellipse at top,#f5d99c 0%,#c58b53 48%,#754a32 100%);
+@property --forest-mid {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #6eaa73;
+}
+@property --forest-bottom {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #24543b;
+}
+@property --card-top {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #fff9e8;
+}
+@property --card-mid {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f2f0d9;
+}
+@property --card-bottom {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #e5edcf;
 }
 
-/* Interpolate the home card gradient as well */
-.home{
-  background:linear-gradient(145deg,#fff9e8 0%,#f2f0d9 55%,#e5edcf 100%);
-  transition:background 1.4s ease-in-out;
+.app {
+  --forest-top: #b9dba0;
+  --forest-mid: #6eaa73;
+  --forest-bottom: #24543b;
+  background: radial-gradient(ellipse at top, var(--forest-top) 0%, var(--forest-mid) 45%, var(--forest-bottom) 100%);
+  transition: --forest-top 1.4s ease-in-out,
+              --forest-mid 1.4s ease-in-out,
+              --forest-bottom 1.4s ease-in-out;
 }
-.home.photo-home{
-  background:linear-gradient(145deg,#fff0c8 0%,#f4d18d 48%,#e7b96f 100%);
+.app.photo-mode {
+  --forest-top: #f5d99c;
+  --forest-mid: #c58b53;
+  --forest-bottom: #754a32;
 }
 
-
+.home {
+  --card-top: #fff9e8;
+  --card-mid: #f2f0d9;
+  --card-bottom: #e5edcf;
+  background: linear-gradient(145deg, var(--card-top) 0%, var(--card-mid) 55%, var(--card-bottom) 100%) !important;
+  transition: --card-top 1.4s ease-in-out,
+              --card-mid 1.4s ease-in-out,
+              --card-bottom 1.4s ease-in-out;
+}
+.home.photo-home {
+  --card-top: #fff0c8;
+  --card-mid: #f4d18d;
+  --card-bottom: #e7b96f;
+}
