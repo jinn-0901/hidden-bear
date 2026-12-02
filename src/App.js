@@ -4,7 +4,7 @@ const FOLIAGE=['🌿','🌳','🌲','🍃','🌱','🍀','🌳','🌲'];
 const TileCell=React.memo(function TileCell({i,isOpen,isBear,glyph,openGlyph,onTap,disabled}){
   return <button className={'tile'+(isOpen?' open':'')+(isBear?' found':'')} disabled={disabled||isOpen} onClick={()=>onTap(i)}>{isBear?'🐻':isOpen?openGlyph:glyph}</button>;
 });
-const PhotoBoard=React.memo(function PhotoBoard({photoUrl,bearOverlayUrl,photoBearss,level,onTap,disabled}){
+const PhotoBoard=React.memo(function PhotoBoard({photoUrl,bearOverlayUrl,photoBears,level,onTap,disabled}){
   const looks=[0,18,42,78,118,155];
   const hue=looks[(Math.max(1,level)-1)%looks.length];
   return <div className="photo-stage photo-no-tiles" onClick={e=>{if(disabled)return;const r=e.currentTarget.getBoundingClientRect();onTap({x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100})}}>
