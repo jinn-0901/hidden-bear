@@ -35,10 +35,10 @@ const SpecialBoard=React.memo(function SpecialBoard({mode,level,onWin}){
 const ImageSpecialBoard=React.memo(function ImageSpecialBoard({mode,level,photoUrl,bearOverlayUrls,onWin}){
   const [round,setRound]=useState(0),[mistakes,setMistakes]=useState(0),[message,setMessage]=useState(''),[spots,setSpots]=useState([]);
   const total=5;
-  const fakeCount=Math.min(bearOverlayUrls.length,Math.min(9,3+Math.floor((level-1)/2)));
+  const fakeCount=Math.min(16,3+Math.max(0,level-1));
   useEffect(()=>{
     if(mode==='shadow')setSpots([{x:22+Math.random()*56,y:55+Math.random()*27,size:Math.max(22,29-(level-1)*.45),rotation:-8+Math.random()*16,imageIndex:Math.floor(Math.random()*bearOverlayUrls.length),correct:true}]);
-    else{const count=fakeCount;const indices=Array.from({length:bearOverlayUrls.length},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,count);const target=Math.floor(Math.random()*count);setSpots(Array.from({length:count},(_,i)=>({x:20+i*30,y:50+Math.random()*10,size:Math.max(19,23-(level-1)*.25),rotation:-8+Math.random()*16,imageIndex:indices[i],correct:i===target})))}
+    else{const count=fakeCount;const baseIndex=Math.floor(Math.random()*bearOverlayUrls.length);let oddIndex=(baseIndex+1+Math.floor(Math.random()*(bearOverlayUrls.length-1)))%bearOverlayUrls.length;const target=Math.floor(Math.random()*count);setSpots(Array.from({length:count},(_,i)=>({rotation:-5+Math.random()*10,imageIndex:i===target?oddIndex:baseIndex,correct:i===target})))}
   },[mode,level,round,bearOverlayUrls.length,fakeCount]);
   function tap(e){
     let hit;
