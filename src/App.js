@@ -5,7 +5,7 @@ const TileCell=React.memo(function TileCell({i,isOpen,isBear,glyph,openGlyph,onT
   return <button className={'tile'+(isOpen?' open':'')+(isBear?' found':'')} disabled={disabled||isOpen} onClick={()=>onTap(i)}>{isBear?'🐻':isOpen?openGlyph:glyph}</button>;
 });
 const PhotoCell=React.memo(function PhotoCell({i,opened,isFound,onTap,disabled}){
-  return <button aria-label={'사진 타일 '+(i+1)} className={'photo-cell'+(opened?' open':'')+(isFound?' found':'')} disabled={disabled||opened} onClick={()=>onTap(i)}></button>;
+  return <button aria-label={'사진 타일 '+(i+1)} className={'photo-cell'+(opened?' open':'')+(isFound?' found':'')} style={{position:'absolute',left:(i%10)*10+'%',top:Math.floor(i/10)*12.5+'%',width:'10%',height:'12.5%'}} disabled={disabled||opened} onClick={()=>onTap(i)}></button>;
 });
 const TileBoard=React.memo(function TileBoard({gridSize,openSet,bear,won,level,onTap,disabled}){
   return <div className="board" style={{gridTemplateColumns:`repeat(${gridSize},minmax(0,1fr))`}}>{Array.from({length:gridSize*gridSize},(_,i)=><TileCell key={i} i={i} isOpen={openSet.has(i)} isBear={i===bear&&won} glyph={FOLIAGE[(i*7+level*3)%FOLIAGE.length]} openGlyph={FOLIAGE[(i*3+level)%FOLIAGE.length]} onTap={onTap} disabled={disabled}/>)}</div>;
