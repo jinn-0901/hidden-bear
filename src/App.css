@@ -35,14 +35,14 @@
 /* Full-page forest / photo gradients */
 html, body, #root {
   min-height: 100%;
-  background: #24543b;
+  background: #5b9864;
 }
 .app {
   position: relative;
   isolation: isolate;
   min-height: 100vh;
   min-height: 100dvh;
-  background: radial-gradient(ellipse at top, #b9dba0 0%, #6eaa73 45%, #24543b 100%) !important;
+  background: radial-gradient(ellipse at top, #c9e8b2 0%, #91c985 45%, #5b9864 100%) !important;
   transition: background .4s ease-in-out;
 }
 .app.photo-mode {
@@ -60,7 +60,7 @@ html, body, #root {
   transition: opacity .4s ease-in-out;
 }
 .app::before {
-  background: radial-gradient(ellipse at top, #b9dba0 0%, #6eaa73 45%, #24543b 100%);
+  background: radial-gradient(ellipse at top, #c9e8b2 0%, #91c985 45%, #5b9864 100%);
   opacity: 1;
 }
 .app::after {
