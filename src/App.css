@@ -393,3 +393,19 @@ button.bear-shadow-target img{
   object-fit:contain!important;
   pointer-events:none!important;
 }
+
+
+/* Real bear photos used by moving and quick-capture modes */
+.special-scene .moving-bear{
+  width:clamp(64px,15vw,112px);
+  height:clamp(64px,15vw,112px);
+  display:grid;
+  place-items:center;
+}
+.special-scene .moving-bear img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
