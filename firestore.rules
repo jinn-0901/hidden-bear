@@ -28,6 +28,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'nickname', 'createdAt'])
         && request.resource.data.uid == request.auth.uid
         && validNickname(request.resource.data.nickname)
+        && nicknameKey == request.resource.data.nickname.lower()
         && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
     }
