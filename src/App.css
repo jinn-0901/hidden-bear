@@ -260,3 +260,9 @@ html, body, #root { min-height:100%; background:#79b96f; }
 /* Keep odd-bear photo cards in a real grid, not stacked/overlapping */
 .photo-stage.photo-no-tiles.fake-hunt-stage{display:grid!important;grid-auto-flow:row!important;grid-auto-rows:auto!important;align-items:stretch!important;justify-items:stretch!important;align-content:start!important;justify-content:stretch!important;gap:clamp(5px,1.2vw,12px)!important;width:100%;height:auto!important;min-height:0!important;overflow:visible!important;aspect-ratio:auto!important;}
 .photo-stage.photo-no-tiles.fake-hunt-stage>.fake-bear-target{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;height:auto!important;min-width:0!important;max-width:none!important;aspect-ratio:1/1!important;margin:0!important;}
+
+
+/* Fake-bear game: no visual clue; make each photo card tappable */
+.fake-hunt-stage .fake-bear-target{pointer-events:auto!important;cursor:pointer!important;border:2px solid #d9c9a9!important;background:#fffaf0!important;box-shadow:0 4px 10px #4b382022!important;}
+.fake-hunt-stage .fake-bear-target img{pointer-events:none!important;filter:drop-shadow(0 2px 4px #172d19aa)!important;}
+.fake-hunt-stage .fake-bear-target.is-fake{border:2px solid #d9c9a9!important;background:#fffaf0!important;box-shadow:0 4px 10px #4b382022!important;}
