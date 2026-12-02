@@ -292,3 +292,14 @@ html, body, #root { min-height:100%; background:#79b96f; }
 /* Keep the fake-bear comparison screen in the green forest palette */
 .photo-stage.photo-no-tiles.fake-hunt-stage{background:#c8ddb9!important;background-image:linear-gradient(145deg,#dce9cf,#b8d2ad)!important;}
 .photo-stage.photo-no-tiles.fake-hunt-stage>.fake-bear-target{background:#eaf2df!important;border-color:#9fbd91!important;}
+
+
+/* Shadow target is a real touch target, while keeping the silhouette itself unchanged */
+button.bear-shadow-target{appearance:none;-webkit-appearance:none;padding:0;margin:0;border:0;border-radius:0;background:transparent;font:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation;}
+button.bear-shadow-target img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+
+/* Remove the old gold photo-mode tint and keep the whole app green */
+.app.photo-mode::before{opacity:1!important;}
+.app.photo-mode::after{opacity:0!important;}
+.home.photo-home::before{opacity:1!important;}
+.home.photo-home::after{opacity:0!important;}
