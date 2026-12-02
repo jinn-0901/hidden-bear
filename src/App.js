@@ -7,7 +7,7 @@ const TileCell=React.memo(function TileCell({i,isOpen,isBear,glyph,openGlyph,onT
 const PhotoBoard=React.memo(function PhotoBoard({photoUrl,bearOverlayUrls,photoBears,onTap,disabled}){
   return <div className="photo-stage photo-no-tiles" onClick={e=>{if(disabled)return;const r=e.currentTarget.getBoundingClientRect();onTap({x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100})}}>
     <img className="forest-photo" src={photoUrl} alt="숲 배경"/>
-    {photoBears.map((bear,i)=>bearOverlayUrls[i]&&<React.Fragment key={i}><img className={'bear-overlay'+(bear.found?' bear-found':'')} src={bearOverlayUrls[i]} alt="" draggable="false" style={{left:bear.x+'%',top:bear.y+'%',width:bear.size+'%',opacity:bear.found?1:bear.opacity,transform:'translate(-50%,-50%) rotate('+bear.rotation+'deg)'}}/>{bear.found&&<span className="bear-found-sticker" style={{left:bear.x+'%',top:bear.y+'%'}}>🐻 발견!</span>}</React.Fragment>)}
+    {photoBears.map((bear,i)=>bearOverlayUrls[i]&&<React.Fragment key={i}><img className={'bear-overlay'+(bear.found?' bear-found':'')} src={bearOverlayUrls[i]} alt="" draggable="false" style={{left:bear.x+'%',top:bear.y+'%',width:bear.size+'%',opacity:bear.found?1:bear.opacity,transform:'translate(-50%,-50%) rotate('+bear.rotation+'deg)'}}/>{bear.found&&<span className="bear-found-sticker" style={{left:bear.x+'%',top:bear.y+'%'}}>🐻</span>}</React.Fragment>)}
   </div>;
 });
 const TileBoard=React.memo(function TileBoard({gridSize,openSet,bear,won,level,onTap,disabled}){
