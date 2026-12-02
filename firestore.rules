@@ -33,14 +33,21 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    match /scores/{uid} {
+    function validGameMode(mode) {
+      return mode in ['tiles', 'photo', 'moving', 'shadow', 'fake', 'quick'];
+    }
+
+    match /scores/{scoreId} {
       allow read: if true;
-      allow create: if signedInAs(uid)
-        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'score', 'level', 'updatedAt'])
-        && request.resource.data.uid == uid
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'score', 'level', 'mode', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && scoreId == request.resource.data.uid + '_' + request.resource.data.mode
+        && validGameMode(request.resource.data.mode)
         && validNickname(request.resource.data.nickname)
-        && exists(/databases/$(database)/documents/profiles/$(uid))
-        && request.resource.data.nickname == profileNickname(uid)
+        && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
+        && request.resource.data.nickname == profileNickname(request.auth.uid)
         && request.resource.data.score is int
         && request.resource.data.score >= 0
         && request.resource.data.score <= 250000
@@ -49,11 +56,13 @@ service cloud.firestore {
         && request.resource.data.level <= 100
         && request.resource.data.updatedAt == request.time;
 
-      allow update: if signedInAs(uid)
-        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'score', 'level', 'updatedAt'])
-        && request.resource.data.uid == uid
+      allow update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'score', 'level', 'mode', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && scoreId == request.resource.data.uid + '_' + request.resource.data.mode
+        && validGameMode(request.resource.data.mode)
         && request.resource.data.nickname == resource.data.nickname
-        && request.resource.data.nickname == profileNickname(uid)
+        && request.resource.data.nickname == profileNickname(request.auth.uid)
         && request.resource.data.score is int
         && request.resource.data.score > resource.data.score
         && request.resource.data.score <= 250000
