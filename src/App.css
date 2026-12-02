@@ -145,3 +145,8 @@ html, body, #root { min-height:100%; background:#79b96f; }
 
 /* 발견한 곰은 원본 색상과 완전 불투명으로 표시 */
 .photo-stage.photo-no-tiles>.bear-overlay.bear-found{opacity:1!important;mix-blend-mode:normal!important;filter:none!important;}
+
+
+/* 발견한 곰 위에 붙는 곰 이모티콘 딱지 */
+.photo-stage.photo-no-tiles>.bear-found-sticker{position:absolute;z-index:6;transform:translate(-50%,-155%);display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border:2px solid #fff0b8;border-radius:999px;background:#ffe39a;color:#674322;font-size:13px;font-weight:900;line-height:1.2;white-space:nowrap;box-shadow:0 2px 8px #24170f88;pointer-events:none;animation:bearStickerPop .22s ease-out}
+@keyframes bearStickerPop{from{opacity:0;transform:translate(-50%,-155%) scale(.65)}to{opacity:1;transform:translate(-50%,-155%) scale(1)}}
