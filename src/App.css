@@ -232,3 +232,12 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .image-special-stage>.bear-overlay{position:absolute!important;z-index:2!important;pointer-events:none;mix-blend-mode:multiply!important;filter:brightness(.72) saturate(.65) contrast(.92)!important}
 .image-special-stage>.bear-overlay.shadow-overlay{filter:brightness(0) opacity(.62)!important;mix-blend-mode:multiply!important}
 .image-special-stage>.bear-overlay.fake-overlay{filter:brightness(1.35) saturate(.45) sepia(.25) drop-shadow(0 0 5px #ffe58a)!important;mix-blend-mode:screen!important}
+
+
+/* Put the original tile-hunt mechanic over a real forest photograph */
+.image-tile-board{position:relative;overflow:hidden;border:4px solid #c9d9b0;border-radius:17px;background:#315c3a;isolation:isolate}
+.image-tile-board>.tile-forest{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.image-tile-board>.board{position:relative;z-index:1;background:rgba(28,64,35,.16);backdrop-filter:blur(0.5px)}
+.image-tile-board .tile{background:rgba(46,91,49,.22)!important;border:1px solid rgba(245,255,224,.3)!important;box-shadow:inset 0 -3px 6px rgba(16,42,22,.14)!important;color:#f6ffe8;text-shadow:0 1px 3px #142d19}
+.image-tile-board .tile.open{background:rgba(255,255,255,.08)!important;border:1px dashed rgba(255,255,255,.35)!important}
+.image-tile-board .tile.found{background:rgba(255,220,112,.72)!important;border:2px solid #fff0a8!important}
