@@ -198,3 +198,30 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .multiplayer-section .game-choice.upcoming em{background:#a58a68}
 .multi-note{font-size:12px;line-height:1.5;color:#8a795f;background:#f7eddb;padding:11px 13px;border-radius:12px;margin:12px 0 0}
 @media(max-width:520px){.game-card-grid{grid-template-columns:1fr}.game-choice{padding:13px}.game-choice>span{font-size:27px}}
+
+/* Four playable single-player mini games */
+.special-board{margin-top:10px;background:#eaf0d8;border:2px solid #d3dfb9;border-radius:18px;padding:14px;color:#31583b}
+.special-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}
+.special-heading b{font-family:Jua;font-size:22px}
+.special-heading span{font-size:11px;background:#d6e4c1;border-radius:20px;padding:6px 10px;white-space:nowrap}
+.special-board>p{font-size:13px;line-height:1.5;color:#668064;text-align:center;margin:8px 0 12px}
+.special-scene{position:relative;min-height:300px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#b7d6a0 0%,#7eaf72 55%,#477a50 100%);border:3px solid #c4d8a8;display:grid;place-items:center}
+.special-scene:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-24px;height:95px;background:radial-gradient(ellipse,#315e3b 0%,#477c4e 65%,transparent 66%);pointer-events:none}
+.scene-tree{position:absolute;z-index:1;font-size:clamp(58px,12vw,100px);filter:drop-shadow(0 5px 3px #1d452b55);pointer-events:none}
+.tree-a{left:4%;bottom:12px}.tree-b{right:5%;bottom:8px}.tree-c{left:43%;top:4px;opacity:.55}
+.moving-bear{position:absolute;z-index:3;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;font-size:clamp(42px,8vw,68px);line-height:1;cursor:pointer;filter:drop-shadow(0 4px 4px #1b382b77);transition:left .42s ease,top .42s ease}
+.moving-bear:active{transform:translate(-50%,-50%) scale(.88)}
+.quick-bear{animation:quickPop .18s ease-out}
+@keyframes quickPop{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.quick-status{position:absolute;z-index:2;bottom:12px;left:0;right:0;text-align:center;color:#fff9dc;font-weight:900;text-shadow:0 2px 4px #173e2b}
+.special-options{position:relative;z-index:2;width:min(100%,520px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px}
+.special-option{aspect-ratio:1;border:2px solid #dce7c5;border-radius:17px;background:linear-gradient(145deg,#f7f3df,#dce8c9);box-shadow:0 5px 0 #668b5c;display:grid;place-items:center;cursor:pointer;transition:transform .12s,border-color .12s}
+.special-option:active{transform:translateY(3px);box-shadow:0 2px 0 #668b5c}
+.special-option span{font-size:clamp(35px,8vw,62px);filter:drop-shadow(0 3px 2px #29472b33)}
+.special-option.bear-shadow span{filter:brightness(0) opacity(.62) drop-shadow(0 2px 1px #203b2a55);transform:scale(1.08)}
+.special-feedback{text-align:center;font-size:13px;font-weight:900;color:#54734f;min-height:38px;display:grid;place-items:center}
+.special-progress{display:flex;justify-content:center;gap:10px;margin:5px 0}
+.special-progress span{font-size:22px;opacity:.28;filter:grayscale(1)}
+.special-progress span.done{opacity:1;filter:none}
+.special-mistakes{text-align:center;font-size:11px;color:#809176}
+@media(max-width:500px){.special-scene{min-height:250px}.special-options{gap:8px;padding:12px}.special-option{border-radius:13px}.special-heading b{font-size:19px}}
