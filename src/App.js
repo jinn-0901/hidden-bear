@@ -38,7 +38,7 @@ const ImageSpecialBoard=React.memo(function ImageSpecialBoard({mode,level,photoU
   useEffect(()=>{
     if(mode==='shadow')setSpots([{x:22+Math.random()*56,y:55+Math.random()*27,size:Math.max(22,29-(level-1)*.45),rotation:-8+Math.random()*16,correct:true}]);
     else{const count=Math.min(3,bearOverlayUrls.length);const indices=Array.from({length:bearOverlayUrls.length},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,count);const target=Math.floor(Math.random()*count);setSpots(Array.from({length:count},(_,i)=>({x:20+i*30,y:50+Math.random()*10,size:Math.max(19,23-(level-1)*.25),rotation:-8+Math.random()*16,imageIndex:indices[i],correct:i===target})))}
-  },[mode,level,round]);
+  },[mode,level,round,bearOverlayUrls.length]);
   function tap(e){
     const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
     const hit=spots.find(b=>Math.hypot((x-b.x)*.72,y-b.y)<Math.max(10,b.size*.85));
