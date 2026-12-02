@@ -46,7 +46,7 @@ const ImageSpecialBoard=React.memo(function ImageSpecialBoard({mode,level,photoU
   const total=5;
   const fakeCount=Math.min(16,3+Math.max(0,level-1));
   useEffect(()=>{
-    if(mode==='shadow')setSpots([{x:22+Math.random()*56,y:55+Math.random()*27,size:Math.max(22,29-(level-1)*.45),rotation:-8+Math.random()*16,imageIndex:Math.floor(Math.random()*bearOverlayUrls.length),correct:true}]);
+    if(mode==='shadow')setSpots([{x:14+Math.random()*72,y:18+Math.random()*62,size:Math.max(10,16-(level-1)*.25),rotation:-8+Math.random()*16,imageIndex:Math.floor(Math.random()*bearOverlayUrls.length),correct:true}]);
     else{const count=fakeCount;const baseIndex=Math.floor(Math.random()*bearOverlayUrls.length);let oddIndex=(baseIndex+1+Math.floor(Math.random()*(bearOverlayUrls.length-1)))%bearOverlayUrls.length;const target=Math.floor(Math.random()*count);setSpots(Array.from({length:count},(_,i)=>({rotation:-5+Math.random()*10,imageIndex:i===target?oddIndex:baseIndex,correct:i===target})))}
   },[mode,level,round,bearOverlayUrls.length,fakeCount]);
   function choose(hit){
