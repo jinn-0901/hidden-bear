@@ -54,7 +54,7 @@ const ImageSpecialBoard=React.memo(function ImageSpecialBoard({mode,level,photoU
       {mode==='shadow'&&<img className="forest-photo" src={photoUrl} alt="숲 배경"/>}
       {spots.map((spot,i)=>{
         if(mode==='shadow')return bearOverlayUrls[spot.imageIndex]&&<span key={i} className="bear-shadow-target" style={{left:spot.x+'%',top:spot.y+'%',width:spot.size+'%',transform:'translate(-50%,-50%) rotate('+spot.rotation+'deg)'}}><img src={bearOverlayUrls[spot.imageIndex]} alt="" draggable="false"/></span>;
-        return bearOverlayUrls[spot.imageIndex]&&<span key={i} className={'fake-bear-target '+(spot.correct?'is-fake':'')} data-spot-index={i} style={{transform:'rotate('+spot.rotation+'deg)'}}><img src={bearOverlayUrls[spot.imageIndex]} alt="" draggable="false"/></span>;
+        return bearOverlayUrls[spot.imageIndex]&&<span key={i} className="fake-bear-target" data-spot-index={i} style={{transform:'rotate('+spot.rotation+'deg)'}}><img src={bearOverlayUrls[spot.imageIndex]} alt="" draggable="false"/></span>;
       })}
     </div>}
     <div className="special-feedback">{message||(mode==='shadow'?'검은 곰 그림자 하나를 찾아봐~':'곰 사진들을 비교해서 다른 한 마리를 찾아봐~')}</div>
