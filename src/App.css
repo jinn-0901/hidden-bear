@@ -104,8 +104,8 @@ html, body, #root { min-height:100%; background:#79b96f; }
 /* Photo hunt redesign: no visible tile grid, direct image tapping */
 .photo-stage.photo-no-tiles{position:relative;display:block;width:100%;aspect-ratio:4/3;height:auto;overflow:hidden;cursor:crosshair;touch-action:manipulation}
 .photo-stage.photo-no-tiles>.forest-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.photo-stage.photo-no-tiles>.bear-overlay{position:absolute!important;z-index:2!important;display:block!important;height:auto!important;max-width:none!important;object-fit:contain;visibility:visible;pointer-events:none;mix-blend-mode:normal!important;filter:contrast(1.25) saturate(1.15) drop-shadow(0 2px 5px #101b0eaa);transition:filter .2s}
-.photo-stage.photo-no-tiles>.bear-overlay.bear-found{opacity:1!important;filter:contrast(1.35) saturate(1.35) drop-shadow(0 0 9px #ffe68a)!important}
+.photo-stage.photo-no-tiles>.bear-overlay{position:absolute!important;z-index:2!important;display:block!important;height:auto!important;max-width:none!important;object-fit:contain;visibility:visible;pointer-events:none;mix-blend-mode:multiply!important;filter:saturate(.72) brightness(.88);transition:filter .2s}
+.photo-stage.photo-no-tiles>.bear-overlay.bear-found{opacity:1!important;filter:brightness(1.08) drop-shadow(0 0 8px #ffe68a)!important}
 .photo-mode .photo-progress{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 
