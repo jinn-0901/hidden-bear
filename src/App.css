@@ -539,3 +539,12 @@ button.bear-shadow-target img{
 .multi-screen.is-playing>.multi-hide-stage{flex:1 1 auto!important;min-height:0!important;aspect-ratio:4/3!important;}
 
 .multi-screen.is-playing>.multi-help.multi-hide-role{display:block!important;flex:0 0 auto;margin:0!important;padding:4px 8px;font-size:13px;text-align:center;}
+
+/* Multiplayer hide mode: subtle hidden bears and uncropped found-bear markers */
+.multi-hide-stage .multi-hidden-bear-button .multi-hidden-bear{opacity:.78;object-fit:contain;width:100%;height:100%;}
+.multi-hide-stage .multi-hidden-bear.found{position:absolute!important;z-index:6!important;display:block!important;width:var(--found-bear-size,auto);height:auto;max-width:none;max-height:none;object-fit:contain;opacity:1!important;mix-blend-mode:normal!important;filter:drop-shadow(0 0 7px #fff2a0)!important;pointer-events:none;}
+.multi-hide-hud{display:flex;justify-content:center;gap:10px;width:100%;}
+.multi-hide-hud>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:130px;padding:8px 13px;border:1px solid #ffffff55;border-radius:12px;background:#ffffffdf;color:#31583b;font-weight:900;}
+.multi-hide-hud span{font-size:13px;}
+.multi-hide-hud b{font-size:17px;}
+.multi-hide-stage .multi-hidden-bear.found{height:var(--found-bear-size,auto)!important;}
