@@ -34,7 +34,8 @@
 
 /* Smoothly crossfade the forest and golden photo-mode backgrounds */
 .app{position:relative;isolation:isolate;background:transparent}
-.app::before,.app::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .9s ease}
+.app::before,.app::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity .9s ease}
+.app>.wrap{position:relative;z-index:1}
 .app::before{background:radial-gradient(ellipse at top,#b9dba0,#6eaa73 45%,#24543b);opacity:1}
 .app::after{background:radial-gradient(ellipse at top,#f5d99c,#c58b53 48%,#754a32);opacity:0}
 .app.photo-mode::before{opacity:0}
