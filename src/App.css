@@ -142,3 +142,6 @@ html, body, #root { min-height:100%; background:#79b96f; }
 /* Final photo-hunt camouflage override */
 .photo-stage.photo-no-tiles>.bear-overlay{opacity:var(--bear-opacity,.4);filter:brightness(.72) saturate(.55) contrast(.82)!important;mix-blend-mode:multiply!important;}
 .photo-stage.photo-no-tiles>.bear-overlay.bear-found{opacity:1!important;filter:brightness(1.08) drop-shadow(0 0 8px #ffe68a)!important;}
+
+/* 발견한 곰은 원본 색상과 완전 불투명으로 표시 */
+.photo-stage.photo-no-tiles>.bear-overlay.bear-found{opacity:1!important;mix-blend-mode:normal!important;filter:none!important;}
