@@ -83,3 +83,10 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .photo-msg{background:#fff0d2;border:1px solid #e7c58e;border-radius:13px;padding:10px 13px;margin:0 0 12px;text-align:center;color:#805632;font-weight:900;min-height:42px;display:grid;place-items:center}
 .photo-mode .photo-progress{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;background:#f4e2c4;color:#805632;border-radius:13px;padding:10px;margin:0 0 12px;font-size:14px}
 .photo-mode .photo-progress b{color:#744a2c}
+
+/* Photo mode layout correction */
+.photo-stage{position:relative;aspect-ratio:4/3;height:auto;min-height:0}
+.photo-stage>img:not(.bear-overlay){position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.photo-grid{position:absolute;inset:0;display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;grid-template-rows:repeat(8,minmax(0,1fr))!important;grid-auto-flow:row;grid-auto-rows:unset;align-content:stretch;align-items:stretch;justify-items:stretch;z-index:3}
+.photo-cell{width:100%;height:100%;min-width:0;min-height:0;padding:0;margin:0}
+.photo-stage>.bear-overlay{display:block!important;position:absolute!important;z-index:4!important;height:auto!important;max-width:none!important;object-fit:contain;visibility:visible;pointer-events:none;filter:drop-shadow(0 3px 6px #142819cc);mix-blend-mode:normal}
