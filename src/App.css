@@ -32,12 +32,24 @@
 
 
 
-/* Cross-fade the complete mode backgrounds quickly and reliably */
+/* Full-page forest / photo gradients */
+html, body, #root {
+  min-height: 100%;
+  background: #24543b;
+}
 .app {
   position: relative;
   isolation: isolate;
-  background: transparent !important;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at top, #b9dba0 0%, #6eaa73 45%, #24543b 100%) !important;
+  transition: background .4s ease-in-out;
 }
+.app.photo-mode {
+  background: radial-gradient(ellipse at top, #f5d99c 0%, #c58b53 48%, #754a32 100%) !important;
+}
+
+/* Overlay crossfade makes the gradient transition visible across the whole app */
 .app::before,
 .app::after {
   content: "";
@@ -45,7 +57,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  transition: opacity .45s ease-in-out;
+  transition: opacity .4s ease-in-out;
 }
 .app::before {
   background: radial-gradient(ellipse at top, #b9dba0 0%, #6eaa73 45%, #24543b 100%);
@@ -62,12 +74,15 @@
   z-index: 1;
 }
 
-/* Cross-fade the home card independently */
+/* Home card gradient crossfade */
 .home {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: transparent !important;
+  background: linear-gradient(145deg, #fff9e8 0%, #f2f0d9 55%, #e5edcf 100%) !important;
+}
+.home.photo-home {
+  background: linear-gradient(145deg, #fff0c8 0%, #f4d18d 48%, #e7b96f 100%) !important;
 }
 .home::before,
 .home::after {
@@ -77,7 +92,7 @@
   z-index: 0;
   pointer-events: none;
   border-radius: inherit;
-  transition: opacity .45s ease-in-out;
+  transition: opacity .4s ease-in-out;
 }
 .home::before {
   background: linear-gradient(145deg, #fff9e8 0%, #f2f0d9 55%, #e5edcf 100%);
