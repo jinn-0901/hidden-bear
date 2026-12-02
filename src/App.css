@@ -32,19 +32,17 @@
 
 
 
-/* Full-page mode transition: bright forest green -> warm golden forest */
+/* Symmetric crossfade: stable base + opacity-only color layers */
 html, body, #root { min-height:100%; background:#79b96f; }
 .app {
   position:relative; isolation:isolate;
   min-height:100vh; min-height:100dvh;
-  background:radial-gradient(ellipse at 50% 0%,#e6f7c9 0%,#a8dc83 46%,#79b96f 100%) !important;
+  background:#79b96f !important;
 }
-.app.photo-mode {
-  background:radial-gradient(ellipse at 50% 0%,#fff1b8 0%,#f5c45f 48%,#c8873d 100%) !important;
-}
+.app.photo-mode { background:#79b96f !important; }
 .app::before,.app::after {
   content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  transition:opacity .32s ease-in-out;
+  transition:opacity .4s ease-in-out;
 }
 .app::before {
   background:radial-gradient(ellipse at 50% 0%,#e6f7c9 0%,#a8dc83 46%,#79b96f 100%);
@@ -58,17 +56,15 @@ html, body, #root { min-height:100%; background:#79b96f; }
 .app.photo-mode::after { opacity:1; }
 .app > .wrap { position:relative; z-index:1; }
 
-/* Home panel follows the same green-to-gold crossfade */
+/* Home panel uses the same reversible opacity crossfade */
 .home {
   position:relative; isolation:isolate; overflow:hidden;
-  background:linear-gradient(145deg,#fffdf0 0%,#f0f6dc 55%,#e1efcf 100%) !important;
+  background:#fffdf0 !important;
 }
-.home.photo-home {
-  background:linear-gradient(145deg,#fff5d8 0%,#f8dda0 50%,#efc477 100%) !important;
-}
+.home.photo-home { background:#fffdf0 !important; }
 .home::before,.home::after {
   content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  border-radius:inherit; transition:opacity .32s ease-in-out;
+  border-radius:inherit; transition:opacity .4s ease-in-out;
 }
 .home::before {
   background:linear-gradient(145deg,#fffdf0 0%,#f0f6dc 55%,#e1efcf 100%);
