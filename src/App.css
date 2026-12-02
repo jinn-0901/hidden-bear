@@ -372,3 +372,24 @@ button.bear-shadow-target img{display:block;width:100%;height:100%;object-fit:co
 .app.photo-mode .secondary{background:#dce9c8!important;color:#365b3e!important;}
 .app.photo-mode .photo-stage{border-color:#9fbd91!important;}
 .app.photo-mode .photo-loading{background:#eaf2df!important;color:#496c4a!important;}
+
+
+/* Shadow bear: force a visible, full-size touch target above the forest image */
+button.bear-shadow-target{
+  position:absolute!important;
+  z-index:10!important;
+  display:block!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+  cursor:pointer!important;
+  aspect-ratio:1/1!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+button.bear-shadow-target img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  pointer-events:none!important;
+}
