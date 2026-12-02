@@ -36,8 +36,8 @@ const ImageSpecialBoard=React.memo(function ImageSpecialBoard({mode,level,photoU
   const [round,setRound]=useState(0),[mistakes,setMistakes]=useState(0),[message,setMessage]=useState(''),[spots,setSpots]=useState([]);
   const total=5;
   useEffect(()=>{
-    if(mode==='shadow')setSpots([{x:22+Math.random()*56,y:55+Math.random()*27,size:Math.max(13,18-(level-1)*.45),rotation:-8+Math.random()*16,correct:true}]);
-    else{const target=Math.floor(Math.random()*3);setSpots(Array.from({length:3},(_,i)=>({x:22+i*28,y:48+Math.random()*20,size:Math.max(10,13-(level-1)*.3),rotation:-8+Math.random()*16,correct:i===target})))}
+    if(mode==='shadow')setSpots([{x:22+Math.random()*56,y:55+Math.random()*27,size:Math.max(22,29-(level-1)*.45),rotation:-8+Math.random()*16,correct:true}]);
+    else{const count=Math.min(3,bearOverlayUrls.length);const indices=Array.from({length:bearOverlayUrls.length},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,count);const target=Math.floor(Math.random()*count);setSpots(Array.from({length:count},(_,i)=>({x:20+i*30,y:50+Math.random()*10,size:Math.max(19,23-(level-1)*.25),rotation:-8+Math.random()*16,imageIndex:indices[i],correct:i===target})))}
   },[mode,level,round]);
   function tap(e){
     const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
@@ -48,12 +48,11 @@ const ImageSpecialBoard=React.memo(function ImageSpecialBoard({mode,level,photoU
   return <section className={'special-board image-special special-'+mode}>
     <div className="special-heading"><b>{mode==='shadow'?'곰의 그림자 찾기':'가짜 곰 찾기'}</b><span>ROUND {Math.min(round+1,total)} / {total}</span></div>
     <p>{mode==='shadow'?'숲 사진에서 검은 곰 모양 그림자를 찾아 눌러줘.':'세 마리 중 색이 다르게 보이는 가짜 곰 한 마리를 눌러줘!'}</p>
-    {!photoUrl?<div className="photo-loading">숲 사진을 불러오는 중…</div>:<div className={'photo-stage photo-no-tiles image-special-stage '+(mode==='shadow'?'shadow-hunt-stage':'fake-hunt-stage')} onClick={tap}>
-      <img className="forest-photo" src={photoUrl} alt="숲 배경"/>
+    {mode==='shadow'&&!photoUrl?<div className="photo-loading">숲 사진을 불러오는 중…</div>:mode==='fake'&&!bearOverlayUrls.length?<div className="photo-loading">곰 사진을 불러오는 중…</div>:<div className={'photo-stage photo-no-tiles image-special-stage '+(mode==='shadow'?'shadow-hunt-stage':'fake-hunt-stage')} onClick={tap}>
+      {mode==='shadow'&&<img className="forest-photo" src={photoUrl} alt="숲 배경"/>}
       {spots.map((spot,i)=>{
         if(mode==='shadow')return <span key={i} className="bear-shadow-target" style={{left:spot.x+'%',top:spot.y+'%',width:spot.size+'%',transform:'translate(-50%,-50%) rotate('+spot.rotation+'deg)'}}>🐻</span>;
-        const imageIndex=i%Math.max(1,bearOverlayUrls.length);
-        return bearOverlayUrls[imageIndex]&&<span key={i} className={'fake-bear-target '+(spot.correct?'is-fake':'')} style={{left:spot.x+'%',top:spot.y+'%',width:spot.size+'%',transform:'translate(-50%,-50%) rotate('+spot.rotation+'deg)'}}><img src={bearOverlayUrls[imageIndex]} alt="" draggable="false"/></span>;
+        return bearOverlayUrls[spot.imageIndex]&&<span key={i} className={'fake-bear-target '+(spot.correct?'is-fake':'')} style={{left:spot.x+'%',top:spot.y+'%',width:spot.size+'%',transform:'translate(-50%,-50%) rotate('+spot.rotation+'deg)'}}><img src={bearOverlayUrls[spot.imageIndex]} alt="" draggable="false"/></span>;
       })}
     </div>}
     <div className="special-feedback">{message||(mode==='shadow'?'검은 곰 그림자 하나를 찾아봐~':'세 마리 중 색이 다른 가짜 곰을 찾아봐~')}</div>
