@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate React JSX
-        run: npx --yes --package @babel/cli --package @babel/preset-react babel src/App.js --presets @babel/preset-react --out-file /tmp/App.compiled.js
+        run: |
+          npm install --prefix /tmp/babel-check @babel/core @babel/cli @babel/preset-react
+          /tmp/babel-check/node_modules/.bin/babel src/App.js --presets /tmp/babel-check/node_modules/@babel/preset-react --out-file /tmp/App.compiled.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
