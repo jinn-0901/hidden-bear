@@ -38,7 +38,7 @@ const SpecialBoard=React.memo(function SpecialBoard({mode,level,onWin,onLose,bea
   return <section className={'special-board special-'+mode}><div className="special-heading"><b>{labels[mode]}</b><span>ROUND {Math.min(round+1,total)} / {total}</span></div><p>{instructions[mode]}</p><div className="special-scene" onClick={wrong}>
     <span className="scene-tree tree-a">🌲</span><span className="scene-tree tree-b">🌳</span><span className="scene-tree tree-c">🌲</span>
     {mode==='moving'&&<button className="moving-bear" style={{left:position.x+'%',top:position.y+'%'}} onClick={e=>{e.stopPropagation();advance()}}><img src={bearOverlayUrls[bearImageIndex]} alt="곰" draggable="false"/></button>}
-    {mode==='quick'&&<>{active&&<button key={roundKey} className="moving-bear quick-bear" style={{left:position.x+'%',top:position.y+'%'}} onClick={e=>{e.stopPropagation();setActive(false);advance()}}><img src={bearOverlayUrls[bearImageIndex]} alt="곰" draggable="false"/></button>}<span className="quick-status">{active?'지금이다!':'곰이 나타나길 기다려…'}</span></>}
+    {mode==='quick'&&<>{active&&<button key={roundKey} className="moving-bear quick-bear" style={{left:position.x+'%',top:position.y+'%'}} onClick={e=>{e.stopPropagation();setActive(false);advance()}}><img src={bearOverlayUrls[bearImageIndex]} alt="곰" draggable="false"/></button>}<span className="quick-status">{active?'내 보이나?~':'좀만 기다려 금방 갈게~'}</span></>}
   </div><div className="special-feedback">{message||'집중해서 곰을 찾아봐~'}</div><div className="special-progress">{Array.from({length:total},(_,i)=><span key={i} className={i<round?'done':''}>🐾</span>)}</div><div className="special-mistakes">실수 {mistakes} / 3</div></section>;
 });
 
