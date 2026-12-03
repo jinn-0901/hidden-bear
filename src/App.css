@@ -587,3 +587,9 @@ button.bear-shadow-target img{
  .achievement-header h1{font-size:25px;}
  .achievement-card{padding:11px;}
 }
+
+
+/* Keep hide-mode coordinates aligned with the complete source photo. */
+.multi-hide-stage{aspect-ratio:var(--hide-photo-aspect,4/3)!important;}
+.multi-hide-stage>.forest-photo{object-fit:fill!important;}
+.multi-screen.is-playing>.multi-hide-stage{flex:0 0 auto!important;min-height:0!important;height:auto!important;aspect-ratio:var(--hide-photo-aspect,4/3)!important;width:100%!important;}
