@@ -529,7 +529,7 @@ button.bear-shadow-target img{
 
 /* Multiplayer hide mode: show the whole landscape image */
 .multi-hide-stage{aspect-ratio:4/3!important;background:#294a31!important;}
-.multi-hide-stage>.forest-photo{object-fit:contain!important;background:#294a31!important;}
+.multi-hide-stage>.forest-photo{object-fit:cover!important;background:#294a31!important;}
 .multi-hidden-bear-button{position:absolute;z-index:4;aspect-ratio:1/1;padding:0;border:2px solid transparent;border-radius:8px;background:transparent;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;}
 .multi-hidden-bear-button.selected{border:2px dashed #fff4a8;background:#ffffff22;filter:drop-shadow(0 0 5px #fff4a8);}
 .multi-hidden-bear-button .multi-hidden-bear{position:static!important;display:block;width:100%;height:100%;max-width:none;object-fit:contain;pointer-events:none;}
@@ -549,7 +549,7 @@ button.bear-shadow-target img{
 .multi-hide-hud b{font-size:17px;}
 .multi-hide-stage .multi-hidden-bear.found{height:var(--found-bear-size,auto)!important;}
 
-.multi-hide-stage .multi-hidden-bear.finder-hidden{opacity:.28!important;mix-blend-mode:multiply!important;filter:saturate(.72) brightness(.9)!important;}
+.multi-hide-stage .multi-hidden-bear.finder-hidden{opacity:.55;mix-blend-mode:normal!important;filter:saturate(1.12) brightness(1.08) drop-shadow(0 1px 2px #0009)!important;}
 .multi-hide-stage .multi-hidden-bear.finder-hidden.found{opacity:1!important;mix-blend-mode:normal!important;filter:drop-shadow(0 0 7px #fff2a0)!important;}
 
 
