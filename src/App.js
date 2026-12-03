@@ -133,17 +133,17 @@ const ACHIEVEMENTS=[
  {id:'shadow_5',title:'그림자 추적자',icon:'🌘',desc:'곰의 그림자 찾기 5회 클리어',kind:'mode',mode:'shadow',target:5},
  {id:'fake_5',title:'가짜 감별사',icon:'🕵️',desc:'가짜 곰 찾기 5회 클리어',kind:'mode',mode:'fake',target:5},
  {id:'quick_5',title:'순간 포착 달인',icon:'⚡',desc:'곰 순간 포착 5회 클리어',kind:'mode',mode:'quick',target:5},
-{id:'first_click',title:'동물적 감각',icon:'🍀',desc:'타일 게임에서 첫 번째 선택으로 곰 발견',kind:'secret'},
- {id:'photo_sharp',title:'매의 눈',icon:'🦅',desc:'사진 속 곰 3마리를 실수 없이 발견',kind:'secret'},
- {id:'shadow_clean',title:'그림자와 하나',icon:'🌑',desc:'그림자 찾기를 실수 없이 클리어',kind:'secret'},
- {id:'fake_clean',title:'진짜 감별의 신',icon:'🧐',desc:'가짜 곰 찾기를 실수 없이 클리어',kind:'secret'},
- {id:'moving_clean',title:'바람을 읽는 자',icon:'💨',desc:'움직이는 곰을 실수 없이 5번 발견',kind:'secret'},
- {id:'quick_clean',title:'찰나의 포착',icon:'⏱️',desc:'순간 포착을 실수 없이 클리어',kind:'secret'},
- {id:'speed_clear',title:'번개 발걸음',icon:'⚡',desc:'제한 시간이 30초 이상 남았을 때 클리어',kind:'secret'},
- {id:'last_second',title:'간발의 차이',icon:'⌛',desc:'제한 시간이 8초 이하일 때 클리어',kind:'secret'},
- {id:'close_call',title:'아슬아슬한 승리',icon:'😅',desc:'실수 2번을 하고도 클리어',kind:'secret'},
- {id:'long_hunt',title:'포기란 없다',icon:'🧩',desc:'타일을 12번 이상 눌러 곰 발견',kind:'secret'},
- {id:'photo_few',title:'사진 분석가',icon:'🔬',desc:'사진 속 곰 3마리를 4번 이하의 선택으로 발견',kind:'secret'},
+{id:'first_click',title:'동물적 감각',icon:'🍀',desc:'레벨 10 이상에서 첫 번째 선택으로 곰 발견',kind:'secret'},
+ {id:'photo_sharp',title:'매의 눈',icon:'🦅',desc:'레벨 10 이상에서 사진 속 곰 3마리를 실수 없이 발견',kind:'secret'},
+ {id:'shadow_clean',title:'그림자와 하나',icon:'🌑',desc:'레벨 10 이상에서 그림자 찾기 5라운드를 실수 없이 클리어',kind:'secret'},
+ {id:'fake_clean',title:'진짜 감별의 신',icon:'🧐',desc:'레벨 10 이상에서 가짜 곰 찾기 5라운드를 실수 없이 클리어',kind:'secret'},
+ {id:'moving_clean',title:'바람을 읽는 자',icon:'💨',desc:'레벨 10 이상에서 움직이는 곰 5번을 실수 없이 발견',kind:'secret'},
+ {id:'quick_clean',title:'찰나의 포착',icon:'⏱️',desc:'레벨 10 이상에서 순간 포착 5라운드를 실수 없이 클리어',kind:'secret'},
+ {id:'speed_clear',title:'번개 발걸음',icon:'⚡',desc:'레벨 10 이상에서 제한 시간이 40초 이상 남았을 때 클리어',kind:'secret'},
+ {id:'last_second',title:'간발의 차이',icon:'⌛',desc:'레벨 10 이상에서 제한 시간이 3초 이하일 때 클리어',kind:'secret'},
+ {id:'close_call',title:'아슬아슬한 승리',icon:'😅',desc:'레벨 10 이상에서 실수 2번을 하고도 클리어',kind:'secret'},
+ {id:'long_hunt',title:'포기란 없다',icon:'🧩',desc:'타일을 20번 이상 눌러 곰 발견',kind:'secret'},
+ {id:'photo_few',title:'사진 분석가',icon:'🔬',desc:'레벨 15 이상에서 사진 속 곰 3마리를 단 3번의 선택으로 발견',kind:'secret'},
  {id:'combo_10',title:'콤보 폭주',icon:'🔥',desc:'최고 콤보 10 달성',kind:'combo',target:10},
  {id:'combo_20',title:'콤보의 전설',icon:'🌋',desc:'최고 콤보 20 달성',kind:'combo',target:20},
  {id:'triple_modes',title:'취향 수집가',icon:'🎲',desc:'서로 다른 게임 3종류 클리어',kind:'variety',target:3},
@@ -199,17 +199,17 @@ async function recordAchievementWin(mode,lv,attempts,foundCount,comboCount=0,rem
    const next={uid:user.uid,totalBearsFound:(old.totalBearsFound||0)+foundCount,totalWins:(old.totalWins||0)+1,perfectWins:(old.perfectWins||0)+(attempts<=foundCount?1:0),bestLevel:Math.max(old.bestLevel||0,lv),bestCombo:Math.max(old.bestCombo||0,comboCount),modeWins,unlocked:[...(old.unlocked||[])],equippedTitle:old.equippedTitle||''};
    const currentRunAchievements=[];
    const mistakes=Math.max(0,attempts-foundCount);
-   if(mode==='tiles'&&attempts===1)currentRunAchievements.push('first_click');
-   if(mode==='photo'&&attempts===3)currentRunAchievements.push('photo_sharp');
-   if(mode==='photo'&&attempts<=4)currentRunAchievements.push('photo_few');
-   if(mode==='shadow'&&mistakes===0)currentRunAchievements.push('shadow_clean');
-   if(mode==='fake'&&mistakes===0)currentRunAchievements.push('fake_clean');
-   if(mode==='moving'&&mistakes===0)currentRunAchievements.push('moving_clean');
-   if(mode==='quick'&&mistakes===0)currentRunAchievements.push('quick_clean');
-   if(remainingTime>=30)currentRunAchievements.push('speed_clear');
-   if(remainingTime>0&&remainingTime<=8)currentRunAchievements.push('last_second');
-   if(mistakes===2)currentRunAchievements.push('close_call');
-   if(mode==='tiles'&&attempts>=12)currentRunAchievements.push('long_hunt');
+   if(mode==='tiles'&&lv>=10&&attempts===1)currentRunAchievements.push('first_click');
+   if(mode==='photo'&&lv>=10&&attempts===3)currentRunAchievements.push('photo_sharp');
+   if(mode==='photo'&&lv>=15&&attempts===3)currentRunAchievements.push('photo_few');
+   if(mode==='shadow'&&lv>=10&&mistakes===0)currentRunAchievements.push('shadow_clean');
+   if(mode==='fake'&&lv>=10&&mistakes===0)currentRunAchievements.push('fake_clean');
+   if(mode==='moving'&&lv>=10&&mistakes===0)currentRunAchievements.push('moving_clean');
+   if(mode==='quick'&&lv>=10&&mistakes===0)currentRunAchievements.push('quick_clean');
+   if(lv>=10&&remainingTime>=40)currentRunAchievements.push('speed_clear');
+   if(lv>=10&&remainingTime>0&&remainingTime<=3)currentRunAchievements.push('last_second');
+   if(lv>=10&&mistakes===2)currentRunAchievements.push('close_call');
+   if(mode==='tiles'&&attempts>=20)currentRunAchievements.push('long_hunt');
    const before=new Set(next.unlocked);
    const evaluated={...next,currentRunAchievements};
    for(const item of ACHIEVEMENTS){if(achievementValue(item,evaluated)>=(item.target||1)&&!before.has(item.id)){next.unlocked.push(item.id);newly.push(item.id)}}
