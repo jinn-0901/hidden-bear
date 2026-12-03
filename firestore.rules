@@ -37,6 +37,59 @@ service cloud.firestore {
       return mode in ['tiles', 'photo', 'moving', 'shadow', 'fake', 'quick'];
     }
 
+    function validAchievementData(uid) {
+      return request.resource.data.keys().hasOnly([
+          'uid', 'totalBearsFound', 'totalWins', 'perfectWins',
+          'bestLevel', 'bestCombo', 'modeWins', 'unlocked',
+          'equippedTitle', 'updatedAt'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.totalBearsFound is int
+        && request.resource.data.totalBearsFound >= 0
+        && request.resource.data.totalWins is int
+        && request.resource.data.totalWins >= 0
+        && request.resource.data.perfectWins is int
+        && request.resource.data.perfectWins >= 0
+        && request.resource.data.bestLevel is int
+        && request.resource.data.bestLevel >= 0
+        && request.resource.data.bestCombo is int
+        && request.resource.data.bestCombo >= 0
+        && request.resource.data.modeWins is map
+        && request.resource.data.modeWins.keys().hasOnly(['tiles', 'photo', 'moving', 'shadow', 'fake', 'quick'])
+        && request.resource.data.modeWins.tiles is int
+        && request.resource.data.modeWins.photo is int
+        && request.resource.data.modeWins.moving is int
+        && request.resource.data.modeWins.shadow is int
+        && request.resource.data.modeWins.fake is int
+        && request.resource.data.modeWins.quick is int
+        && request.resource.data.unlocked is list
+        && request.resource.data.unlocked.size() <= 19
+        && request.resource.data.equippedTitle is string
+        && (request.resource.data.equippedTitle == ''
+          || request.resource.data.unlocked.hasAny([request.resource.data.equippedTitle]))
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /achievements/{uid} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid) && validAchievementData(uid);
+      allow update: if signedInAs(uid)
+        && validAchievementData(uid)
+        && request.resource.data.totalBearsFound >= resource.data.totalBearsFound
+        && request.resource.data.totalWins >= resource.data.totalWins
+        && request.resource.data.perfectWins >= resource.data.perfectWins
+        && request.resource.data.bestLevel >= resource.data.bestLevel
+        && request.resource.data.bestCombo >= resource.data.bestCombo
+        && request.resource.data.modeWins.tiles >= resource.data.modeWins.tiles
+        && request.resource.data.modeWins.photo >= resource.data.modeWins.photo
+        && request.resource.data.modeWins.moving >= resource.data.modeWins.moving
+        && request.resource.data.modeWins.shadow >= resource.data.modeWins.shadow
+        && request.resource.data.modeWins.fake >= resource.data.modeWins.fake
+        && request.resource.data.modeWins.quick >= resource.data.modeWins.quick
+        && request.resource.data.unlocked.hasAll(resource.data.unlocked);
+      allow delete: if false;
+    }
+
     match /scores/{scoreId} {
       allow read: if true;
 
