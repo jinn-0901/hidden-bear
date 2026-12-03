@@ -31,6 +31,9 @@
 ## ✨ 주요 기능
 
 - 게임별 최고 점수 TOP 50 글로벌 랭킹
+- 누적 발견 수·클리어 횟수·완벽한 판·게임별 기록·레벨·콤보 기반 19개 도전과제
+- 도전과제 달성 시 칭호 해금 및 대표 칭호 장착
+- Firebase 계정별 도전과제 진행도 저장
 - Firebase Authentication 기반 닉네임·비밀번호 계정
 - Firestore 기반 프로필, 닉네임, 점수 기록
 - Express API 서버를 통한 게임 입장 인증과 이미지 제공
@@ -41,7 +44,8 @@
 1. [게임 페이지](https://jinn-0901.github.io/hidden-bear/)에 접속합니다.
 2. 게임 입장 비밀번호를 입력합니다.
 3. 싱글 또는 멀티 게임을 선택합니다.
-4. 글로벌 랭킹에 기록하려면 계정을 만들고 로그인합니다.
+4. 계정을 만들고 로그인하면 글로벌 랭킹과 도전과제 기록이 저장됩니다.
+5. 메인 화면의 `칭호 & 도전과제`에서 달성 조건과 진행도를 확인하고 해금한 칭호를 장착합니다.
 5. 멀티플레이는 로그인 후 방을 만들거나 5자리 방 코드로 참가합니다.
 
 ## 🧰 기술 스택
@@ -78,7 +82,7 @@ API 서버와 이미지 리소스는 [hidden-bear-server](https://github.com/jin
 3. Firebase 웹 앱 설정을 `src/firebase.js`에 입력합니다.
 4. `firestore.rules`의 규칙을 Firebase Console의 Firestore Database → Rules에 적용하고 게시합니다.
 
-Firestore 규칙은 GitHub 파일을 수정한다고 자동 배포되지 않습니다. Firebase Console에서 실제 적용 상태를 확인해야 합니다.
+Firestore 규칙은 GitHub 파일을 수정한다고 자동 배포되지 않습니다. Firebase Console에서 실제 적용 상태를 확인해야 합니다. 도전과제 기능을 사용하려면 최신 `firestore.rules`를 Firebase Console의 Rules에 직접 게시해야 합니다.
 
 ## 🚀 GitHub Pages 배포
 
