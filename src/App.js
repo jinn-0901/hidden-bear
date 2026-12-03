@@ -82,7 +82,19 @@ function MultiplayerScreen({api,onBack,name,loggedIn,onLogin,initialGameMode='ph
  const [code,setCode]=useState(''),[room,setRoom]=useState(null),[fakeImages,setFakeImages]=useState({}),[hideBearImages,setHideBearImages]=useState([]),[hideBearSize,setHideBearSize]=useState(5),[selectedHideBear,setSelectedHideBear]=useState(null),[playerId]=useState(()=>localStorage.getItem('bearMultiPlayerId')||('p'+Math.random().toString(36).slice(2,12))),[error,setError]=useState(''),[busy,setBusy]=useState(false),[forest,setForest]=useState(''),[bearImage,setBearImage]=useState('');
  const gameNames={photo:'멀티 사진 속 곰 찾기',hide:'멀티 곰 숨기기',fake:'멀티 가짜 곰 찾기'};
  useEffect(()=>{localStorage.setItem('bearMultiPlayerId',playerId)},[playerId]);
- async function request(path,method='GET',body){const r=await fetch(api+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+localStorage.getItem('hiddenBearGateToken'),'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw new Error(d.error||'요청에 실패했어.');return d}
+ async function request(path,method='GET',body){
+  const roomCode=body?.code||path.match(/\\/api\\/multi\\/room\\/([^?]+)/)?.[1]||'';
+  const memberToken=roomCode?localStorage.getItem('bearMultiToken_'+roomCode)||'':'';
+  let requestPath=path;
+  let requestBody=body?{...body}:undefined;
+  if(requestBody)requestBody.memberToken=memberToken;
+  else if(roomCode)requestPath+=(requestPath.includes('?')?'&':'?')+'memberToken='+encodeURIComponent(memberToken);
+  const r=await fetch(api+requestPath,{method,cache:'no-store',headers:{Authorization:'Bearer '+localStorage.getItem('hiddenBearGateToken'),'Content-Type':'application/json'},...(requestBody?{body:JSON.stringify(requestBody)}:{})});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||'요청에 실패했어.');
+  if(d.memberToken&&d.code)localStorage.setItem('bearMultiToken_'+d.code,d.memberToken);
+  return d;
+}
  useEffect(()=>{if(!room||!['photo','hide'].includes(room.gameMode))return;let live=true;const urls=[];(async()=>{const headers={Authorization:'Bearer '+localStorage.getItem('hiddenBearGateToken')};const fr=await fetch(api+'/api/bear-photo?multi='+room.code,{headers});if(!fr.ok)throw new Error('숲 사진을 불러오지 못했어.');const forestUrl=URL.createObjectURL(await fr.blob());urls.push(forestUrl);const lr=await fetch(api+'/api/bear-overlay-list',{headers});if(!lr.ok)throw new Error('곰 사진 목록을 불러오지 못했어.');const names=await lr.json();const bears=await Promise.all(names.slice(0,3).map(async filename=>{const r=await fetch(api+'/api/bear-overlay/'+encodeURIComponent(filename),{headers});if(!r.ok)throw new Error('곰 사진을 불러오지 못했어.');const url=URL.createObjectURL(await r.blob());urls.push(url);return url}));if(live){setForest(forestUrl);setBearImage('');setHideBearImages(bears);if(room.gameMode==='photo'&&room.status==='playing'){try{await request('/api/multi/ready','POST',{code:room.code,playerId})}catch(e){if(!String(e.message).includes('진행 중인 방'))throw e}}}})().catch(e=>{if(live)setError(e.message)});return()=>{live=false;urls.forEach(URL.revokeObjectURL);setForest('');setBearImage('');setHideBearImages([])}},[room&&room.code,room&&room.gameMode,room&&room.status,room&&room.gameMode==='photo'&&room.players.find(p=>p.id===playerId)?.level]);
  async function create(){setBusy(true);setError('');try{const created=await request('/api/multi/create','POST',{name,playerId});const chosen=initialGameMode!=='photo'?await request('/api/multi/select','POST',{code:created.code,playerId,gameMode:initialGameMode}):created;setRoom(chosen)}catch(e){setError(e.message)}finally{setBusy(false)}}
  async function join(){setBusy(true);setError('');try{setRoom(await request('/api/multi/join','POST',{name,playerId,code}))}catch(e){setError(e.message)}finally{setBusy(false)}}
